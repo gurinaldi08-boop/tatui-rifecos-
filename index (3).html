@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tatuí Periféricos | Loja Gamer Completa</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --dark: #1e222b;
+            --light: #f1f2f6;
+            --text-gray: #a4b0be;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: rgba(30, 34, 43, 0.95);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--light);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 10px auto 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #222;
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2ed573;
+            margin-top: auto;
+            margin-bottom: 15px;
+        }
+
+        .btn-buy {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn-buy:hover {
+            background-color: #ff6b81;
+        }
+
+        .payment-methods {
+            background-color: var(--secondary);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        .method-item {
+            background: var(--dark);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer {
+            background-color: var(--dark);
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Tatuí<span>Periféricos</span></h1>
+        </div>
+        <nav>
+            <a href="#produtos">Produtos</a>
+            <a href="#pagamento">Pagamento</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Variedade Máxima em Tatuí</h2>
+        <p>Os melhores periféricos, monitores e jogos com entrega rápida na região.</p>
+    </section>
+
+    <div class="container">
+        <h3 class="section-title" id="produtos">Catálogo de Produtos</h3>
+        
+        <div class="products-grid">
+            <!-- Jogo -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80" alt="GTA 6" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Jogos</span>
+                    <h4 class="product-name">GTA 6 (Pré-venda / Mídia Física)</h4>
+                    <p class="product-price">R$ 349,90</p>
+                    <button class="btn-buy" onclick="alert('Pedido enviado para o carrinho! Opções de pagamento disponíveis no checkout.')">Comprar Agora</button>
+                </div>
+            </div>
+
+            <!-- Monitor -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=400&q=80" alt="Monitor" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Monitores</span>
+                    <h4 class="product-name">Monitor Gamer UltraWide 29" IPS 75Hz</h4>
+                    <p class="product-price">R$ 1.199,00</p>
+                    <button class="btn-buy" onclick="alert('Pedido enviado para o carrinho! Opções de pagamento disponíveis no checkout.')">Comprar Agora</button>
+                </div>
+            </div>
+
+            <!-- Fone / Headset -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=400&q=80" alt="Headset" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Áudio</span>
+                    <h4 class="product-name">Fone Headset Gamer 7.1 Surround RGB</h4>
+                    <p class="product-price">R$ 249,90</p>
+                    <button class="btn-buy" onclick="alert('Pedido enviado para o carrinho! Opções de pagamento disponíveis no checkout.')">Comprar Agora</button>
+                </div>
+            </div>
+
+            <!-- Teclado -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80" alt="Teclado" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Periféricos</span>
+                    <h4 class="product-name">Teclado Mecânico RGB Switch Blue</h4>
+                    <p class="product-price">R$ 189,90</p>
+                    <button class="btn-buy" onclick="alert('Pedido enviado para o carrinho! Opções de pagamento disponíveis no checkout.')">Comprar Agora</button>
+                </div>
+            </div>
+
+            <!-- Microfone -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=400&q=80" alt="Microfone" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Áudio / Streaming</span>
+                    <h4 class="product-name">Microfone Condensador USB Profissional</h4>
+                    <p class="product-price">R$ 299,00</p>
+                    <button class="btn-buy" onclick="alert('Pedido enviado para o carrinho! Opções de pagamento disponíveis no checkout.')">Comprar Agora</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formas de Pagamento -->
+        <div class="payment-methods" id="pagamento">
+            <h3>Formas de Pagamento Aceitas</h3>
+            <p>Escolha a melhor opção para finalizar sua compra em Tatuí:</p>
+            <div class="payment-icons">
+                <div class="method-item">⚡ PIX (com 5% de desconto)</div>
+                <div class="method-item">💳 Cartão de Crédito (até 12x)</div>
+                <div class="method-item">💵 Dinheiro na Entrega (Apenas Tatuí)</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Tatuí Periféricos. Todos os direitos reservados. Entregas em toda Tatuí e região.</p>
+    </footer>
+
+</body>
+</html>
